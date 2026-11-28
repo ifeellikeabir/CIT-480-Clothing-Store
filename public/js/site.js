@@ -15,6 +15,7 @@ const SHIPPING_COST = 5.99;
 async function api(path, options = {}) {
     const response = await fetch(API_BASE + path, {
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
         ...options
     });
     const data = await response.json().catch(() => ({}));
@@ -135,25 +136,29 @@ async function updateNavCounts() {
 }
 
 // ---------- Login button ("Hi, name" + log out) ----------
-function setupAuthButton() {
-    const currentUser = localStorage.getItem('wardrobe_user');
+async function setupAuthButton() {
+    localStorage.removeItem('wardrobe_user');
     const loginBtn = document.querySelector('.nav-btn');
-    if (!currentUser || !loginBtn) return;
-
-    loginBtn.textContent = `Hi, ${currentUser}`;
-    loginBtn.href = '#';
-    loginBtn.title = 'Click to log out';
-    loginBtn.addEventListener('click', async (event) => {
-        event.preventDefault();
-        if (!confirm('Do you want to log out?')) return;
-        try {
-            await api('/api/logout', { method: 'POST' });
-        } catch (error) {
-            console.error('Logout error:', error);
-        }
-        localStorage.removeItem('wardrobe_user');
-        window.location.reload();
-    });
+    if (!loginBtn) return;
+    try {
+        const user = await api('/api/me');
+        if (!user.loggedIn) return;
+        loginBtn.textContent = `Hi, ${user.username}`;
+        loginBtn.href = '#';
+        loginBtn.title = 'Click to log out';
+        loginBtn.addEventListener('click', async (event) => {
+            event.preventDefault();
+            if (!confirm('Do you want to log out?')) return;
+            try {
+                await api('/api/logout', { method: 'POST' });
+                window.location.reload();
+            } catch (error) {
+                showToast(error.message, true);
+            }
+        });
+    } catch (error) {
+        console.error('Session check failed:', error);
+    }
 }
 
 // ---------- Product pictures ----------

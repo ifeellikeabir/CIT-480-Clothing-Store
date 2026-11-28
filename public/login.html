@@ -76,13 +76,13 @@
                 <div id="error-message" class="error-msg" role="alert"></div>
 
                 <form id="auth-form" onsubmit="handleSubmit(event)">
-                    <div class="form-row hidden" id="email-group">
+                    <div class="form-row" id="email-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" autocomplete="email">
+                        <input type="email" id="email" autocomplete="email" required>
                     </div>
-                    <div class="form-row">
-                        <label for="username">Username</label>
-                        <input type="text" id="username" autocomplete="username" required>
+                    <div class="form-row hidden" id="name-group">
+                        <label for="username">Name</label>
+                        <input type="text" id="username" autocomplete="name">
                     </div>
                     <div class="form-row">
                         <label for="password">Password</label>
@@ -110,8 +110,8 @@
             document.getElementById('form-title').textContent = isRegistering ? 'Register' : 'Log In';
             document.getElementById('form-sub').textContent = isRegistering ? 'Make an account in a few seconds.' : 'Good to see you again.';
             document.getElementById('submit-btn').innerHTML = isRegistering ? 'Create Account &rarr;' : 'Log In &rarr;';
-            document.getElementById('email-group').classList.toggle('hidden', !isRegistering);
-            document.getElementById('email').required = isRegistering;
+            document.getElementById('name-group').classList.toggle('hidden', !isRegistering);
+            document.getElementById('username').required = isRegistering;
             document.getElementById('password').autocomplete = isRegistering ? 'new-password' : 'current-password';
             document.getElementById('toggle-text').textContent = isRegistering ? 'Already have an account?' : 'Need an account?';
             document.getElementById('toggle-btn').textContent = isRegistering ? 'Log In' : 'Register';
@@ -125,7 +125,7 @@
             const email = document.getElementById('email').value.trim();
 
             const endpoint = isRegistering ? '/api/register' : '/api/login';
-            const payload = isRegistering ? { username, email, password } : { username, password };
+            const payload = isRegistering ? { name: username, email, password } : { email, password };
 
             try {
                 const data = await api(endpoint, {
@@ -133,15 +133,8 @@
                     body: JSON.stringify(payload)
                 });
 
-                if (isRegistering) {
-                    toggleMode(); // switch back to login after registering
-                    showToast('Account created. Log in to continue.');
-                } else {
-                    // remember who is logged in so the nav can say "Hi, name"
-                    localStorage.setItem('wardrobe_user', data.username);
-                    showToast(`Welcome back, ${data.username}`);
-                    setTimeout(() => window.location.href = 'index.html', 900);
-                }
+                showToast(`Welcome, ${data.username}`);
+                window.location.href = 'index.html';
             } catch (error) {
                 document.getElementById('error-message').textContent = error.message;
             }

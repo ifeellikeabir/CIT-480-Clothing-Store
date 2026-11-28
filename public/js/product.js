@@ -153,7 +153,7 @@ document.getElementById('add-to-cart').addEventListener('click', async function 
         showToast(`${currentProduct.name} (Size ${selectedSize}, Qty ${quantity}) added to your bag`);
     } catch (error) {
         console.error(error);
-        showToast('Could not add to bag. Is the server running?', true);
+        showToast(error.message, true);
     }
 });
 
@@ -180,6 +180,6 @@ wishlistButton.addEventListener('click', async function () {
         showToast(added ? `${currentProduct.name} saved to your wishlist` : `${currentProduct.name} is already in your wishlist`);
     } catch (error) {
         console.error(error);
-        showToast('Could not save to wishlist. Is the server running?', true);
+        showToast(error.message, true);
     }
 });
