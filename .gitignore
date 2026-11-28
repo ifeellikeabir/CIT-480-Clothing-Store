@@ -13,3 +13,5 @@ node_modules/
 # Local database backups
 wardrobe_backup.sql
 .DS_Store
+
+wardrobe_backup_clean.sql
