@@ -557,6 +557,8 @@ app.post('/api/orders', requireAuth, (req, res) => {
 // START SERVER
 // ==========================
 
+require('./chat-route')(app);
+
 app.listen(PORT, () => {
     console.log(`Wardrobe server running on port ${PORT}`);
 });

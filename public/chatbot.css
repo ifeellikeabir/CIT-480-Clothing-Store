@@ -1,0 +1,231 @@
+/* chatbot.css - styles for the floating assistant (index page only).
+   Uses your existing --accent variable if style.css defines it. */
+
+.wchat {
+    --wc-accent: var(--accent, #c8ff2e);
+    --wc-ink: #0e0e0e;
+    --wc-paper: #f4f4f0;
+    --wc-line: #2a2a2a;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.wchat-launcher {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px 12px 12px;
+    background: var(--wc-accent);
+    color: #000;
+    border: 2px solid #000;
+    border-radius: 0;
+    box-shadow: 4px 4px 0 #000;
+    font: 700 14px 'Inter', system-ui, sans-serif;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.wchat-launcher:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #000;
+}
+
+.wchat-launcher-icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    background: #000;
+    color: var(--wc-accent);
+    font: 400 18px 'Anton', sans-serif;
+}
+
+.wchat.is-open .wchat-launcher {
+    display: none;
+}
+
+/* Panel */
+.wchat-panel {
+    display: flex;
+    flex-direction: column;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    height: 500px;
+    max-height: calc(100vh - 40px);
+    background: var(--wc-ink);
+    color: var(--wc-paper);
+    border: 2px solid #000;
+    box-shadow: 6px 6px 0 var(--wc-accent);
+    animation: wchat-in 0.18s ease-out;
+}
+
+.wchat-panel[hidden] {
+    display: none;
+}
+
+@keyframes wchat-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+
+.wchat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 14px 16px;
+    background: var(--wc-accent);
+    color: #000;
+}
+
+.wchat-title {
+    margin: 0;
+    font: 400 24px/1 'Anton', sans-serif;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.wchat-sub {
+    margin: 4px 0 0;
+    font: 500 11px 'JetBrains Mono', monospace;
+}
+
+.wchat-close {
+    background: none;
+    border: 0;
+    color: #000;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+/* Messages */
+.wchat-log {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.wchat-msg {
+    max-width: 85%;
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.wchat-bot {
+    align-self: flex-start;
+    background: #1c1c1c;
+    border: 1px solid var(--wc-line);
+}
+
+.wchat-user {
+    align-self: flex-end;
+    background: var(--wc-paper);
+    color: #000;
+}
+
+.wchat-typing {
+    color: #999;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+}
+
+.wchat-error {
+    border-color: #ff5a4d;
+    color: #ffb4ad;
+}
+
+/* Suggestion chips */
+.wchat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 16px;
+}
+
+.wchat-chips:not(:empty) {
+    padding-bottom: 12px;
+}
+
+.wchat-chips button {
+    background: none;
+    color: var(--wc-paper);
+    border: 1px solid var(--wc-accent);
+    padding: 6px 10px;
+    font: 500 12px 'Inter', sans-serif;
+    cursor: pointer;
+}
+
+.wchat-chips button:hover {
+    background: var(--wc-accent);
+    color: #000;
+}
+
+/* Input row */
+.wchat-form {
+    display: flex;
+    border-top: 1px solid var(--wc-line);
+}
+
+.wchat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    background: transparent;
+    color: var(--wc-paper);
+    border: 0;
+    font: 400 14px 'Inter', sans-serif;
+}
+
+.wchat-form input::placeholder {
+    color: #888;
+}
+
+.wchat-form button {
+    padding: 0 18px;
+    background: var(--wc-accent);
+    color: #000;
+    border: 0;
+    font: 700 13px 'Inter', sans-serif;
+    cursor: pointer;
+}
+
+.wchat-form button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.wchat button:focus-visible,
+.wchat input:focus-visible {
+    outline: 2px solid var(--wc-accent);
+    outline-offset: -2px;
+}
+
+.wchat-head .wchat-close:focus-visible,
+.wchat-form button:focus-visible {
+    outline-color: #000;
+}
+
+@media (max-width: 480px) {
+    .wchat {
+        right: 12px;
+        bottom: 12px;
+    }
+    .wchat-panel {
+        height: min(500px, calc(100vh - 24px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wchat-panel { animation: none; }
+    .wchat-launcher { transition: none; }
+}
