@@ -36,4 +36,4 @@ This SHOULD work now, if it doesnt reach out to Daniel
 
 Click below to view our CIT 480 Clothing Store website:
 
-[View Wardrobe.io Website](https://ifeellikeabir.github.io/CIT-480-Clothing-Store/)
+[View Wardrobe.io Website](https://wardrobe.valleyliveproductions.com/)
